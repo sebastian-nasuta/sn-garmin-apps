@@ -1,0 +1,76 @@
+<settings>
+    <setting propertyKey="@Properties.card1Label" title="@Strings.Card1LabelTitle">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.card1Code" title="@Strings.Card1CodeTitle">
+        <settingConfig type="alphaNumeric" maxLength="78"/>
+    </setting>
+    <setting propertyKey="@Properties.card1Type" title="@Strings.Card1TypeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TypeAuto</listEntry>
+            <listEntry value="1">@Strings.TypeEan13</listEntry>
+            <listEntry value="2">@Strings.TypeCode128</listEntry>
+            <listEntry value="3">@Strings.TypeQr</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.card2Label" title="@Strings.Card2LabelTitle">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.card2Code" title="@Strings.Card2CodeTitle">
+        <settingConfig type="alphaNumeric" maxLength="78"/>
+    </setting>
+    <setting propertyKey="@Properties.card2Type" title="@Strings.Card2TypeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TypeAuto</listEntry>
+            <listEntry value="1">@Strings.TypeEan13</listEntry>
+            <listEntry value="2">@Strings.TypeCode128</listEntry>
+            <listEntry value="3">@Strings.TypeQr</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.card3Label" title="@Strings.Card3LabelTitle">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.card3Code" title="@Strings.Card3CodeTitle">
+        <settingConfig type="alphaNumeric" maxLength="78"/>
+    </setting>
+    <setting propertyKey="@Properties.card3Type" title="@Strings.Card3TypeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TypeAuto</listEntry>
+            <listEntry value="1">@Strings.TypeEan13</listEntry>
+            <listEntry value="2">@Strings.TypeCode128</listEntry>
+            <listEntry value="3">@Strings.TypeQr</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.card4Label" title="@Strings.Card4LabelTitle">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.card4Code" title="@Strings.Card4CodeTitle">
+        <settingConfig type="alphaNumeric" maxLength="78"/>
+    </setting>
+    <setting propertyKey="@Properties.card4Type" title="@Strings.Card4TypeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TypeAuto</listEntry>
+            <listEntry value="1">@Strings.TypeEan13</listEntry>
+            <listEntry value="2">@Strings.TypeCode128</listEntry>
+            <listEntry value="3">@Strings.TypeQr</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.card5Label" title="@Strings.Card5LabelTitle">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.card5Code" title="@Strings.Card5CodeTitle">
+        <settingConfig type="alphaNumeric" maxLength="78"/>
+    </setting>
+    <setting propertyKey="@Properties.card5Type" title="@Strings.Card5TypeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TypeAuto</listEntry>
+            <listEntry value="1">@Strings.TypeEan13</listEntry>
+            <listEntry value="2">@Strings.TypeCode128</listEntry>
+            <listEntry value="3">@Strings.TypeQr</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

@@ -1,0 +1,35 @@
+<resources>
+    <string id="AppName">SN Loyalty Cards</string>
+
+    <string id="EmptyTitle">No cards configured</string>
+    <string id="EmptyHint">Add cards in Connect IQ\napp settings</string>
+    <string id="InvalidCode">Invalid code format</string>
+    <string id="GlanceEmpty">Add cards in settings</string>
+    <string id="GlanceOneCard">1 card</string>
+    <string id="GlanceCardsSuffix">cards</string>
+
+    <string id="TypeAuto">Auto</string>
+    <string id="TypeEan13">EAN-13 (13 digits)</string>
+    <string id="TypeCode128">Code 128 (barcode)</string>
+    <string id="TypeQr">QR Code</string>
+
+    <string id="Card1LabelTitle">Card 1 — Label</string>
+    <string id="Card1CodeTitle">Card 1 — Code</string>
+    <string id="Card1TypeTitle">Card 1 — Format</string>
+
+    <string id="Card2LabelTitle">Card 2 — Label</string>
+    <string id="Card2CodeTitle">Card 2 — Code</string>
+    <string id="Card2TypeTitle">Card 2 — Format</string>
+
+    <string id="Card3LabelTitle">Card 3 — Label</string>
+    <string id="Card3CodeTitle">Card 3 — Code</string>
+    <string id="Card3TypeTitle">Card 3 — Format</string>
+
+    <string id="Card4LabelTitle">Card 4 — Label</string>
+    <string id="Card4CodeTitle">Card 4 — Code</string>
+    <string id="Card4TypeTitle">Card 4 — Format</string>
+
+    <string id="Card5LabelTitle">Card 5 — Label</string>
+    <string id="Card5CodeTitle">Card 5 — Code</string>
+    <string id="Card5TypeTitle">Card 5 — Format</string>
+</resources>

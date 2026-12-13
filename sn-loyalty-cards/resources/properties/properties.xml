@@ -1,0 +1,21 @@
+<properties>
+    <property id="card1Label" type="string"></property>
+    <property id="card1Code" type="string"></property>
+    <property id="card1Type" type="number">0</property>
+
+    <property id="card2Label" type="string"></property>
+    <property id="card2Code" type="string"></property>
+    <property id="card2Type" type="number">0</property>
+
+    <property id="card3Label" type="string"></property>
+    <property id="card3Code" type="string"></property>
+    <property id="card3Type" type="number">0</property>
+
+    <property id="card4Label" type="string"></property>
+    <property id="card4Code" type="string"></property>
+    <property id="card4Type" type="number">0</property>
+
+    <property id="card5Label" type="string"></property>
+    <property id="card5Code" type="string"></property>
+    <property id="card5Type" type="number">0</property>
+</properties>

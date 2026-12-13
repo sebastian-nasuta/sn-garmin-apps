@@ -1,0 +1,35 @@
+<resources>
+    <string id="AppName">SN Loyalty Cards</string>
+
+    <string id="EmptyTitle">Brak zapisanych kart</string>
+    <string id="EmptyHint">Dodaj karty w ustawieniach\naplikacji w Connect IQ</string>
+    <string id="InvalidCode">Nieprawidłowy format kodu</string>
+    <string id="GlanceEmpty">Dodaj karty w ustawieniach</string>
+    <string id="GlanceOneCard">1 karta</string>
+    <string id="GlanceCardsSuffix">karty</string>
+
+    <string id="TypeAuto">Automatyczny</string>
+    <string id="TypeEan13">EAN-13 (13 cyfr)</string>
+    <string id="TypeCode128">Code 128 (kreskowy)</string>
+    <string id="TypeQr">Kod QR</string>
+
+    <string id="Card1LabelTitle">Karta 1 — Etykieta</string>
+    <string id="Card1CodeTitle">Karta 1 — Kod</string>
+    <string id="Card1TypeTitle">Karta 1 — Format</string>
+
+    <string id="Card2LabelTitle">Karta 2 — Etykieta</string>
+    <string id="Card2CodeTitle">Karta 2 — Kod</string>
+    <string id="Card2TypeTitle">Karta 2 — Format</string>
+
+    <string id="Card3LabelTitle">Karta 3 — Etykieta</string>
+    <string id="Card3CodeTitle">Karta 3 — Kod</string>
+    <string id="Card3TypeTitle">Karta 3 — Format</string>
+
+    <string id="Card4LabelTitle">Karta 4 — Etykieta</string>
+    <string id="Card4CodeTitle">Karta 4 — Kod</string>
+    <string id="Card4TypeTitle">Karta 4 — Format</string>
+
+    <string id="Card5LabelTitle">Karta 5 — Etykieta</string>
+    <string id="Card5CodeTitle">Karta 5 — Kod</string>
+    <string id="Card5TypeTitle">Karta 5 — Format</string>
+</resources>
