@@ -15,7 +15,7 @@ Minimalistyczna, w 100% offline aplikacja na zegarki Garmin AMOLED (z **Forerunn
   - **Code 128** — kompaktowy tryb C dla numerów oraz tryb B dla znaków ASCII
   - **QR Code** — wersje 1–4, ECC L, do 78 bajtów (np. Lidl Plus, karty klubowe)
 - **Proste sterowanie:** przyciski **UP / DOWN** (lub swipe / **START**) przełączają zapisane karty w pętli; aplikacja zapamiętuje ostatnio wybraną kartę.
-- **Glance View** — szybki podgląd na liście widżetów w stylistyce **SN** oraz możliwość przypisania do skrótu klawiszowego (*Hot Key*).
+- **Glance View** — szybki podgląd na liście widżetów z liczbą zapisanych kart i natywnym czerwonym motywem **SN** (`GLANCE_THEME_RED`).
 - **Języki:** polski (`pol`) i angielski (`eng`).
 
 ## Generowanie grafik pod Connect IQ Store
