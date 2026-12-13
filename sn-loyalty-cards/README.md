@@ -1,6 +1,8 @@
 # SN Loyalty Cards — Garmin Connect IQ App
 
-![SN Loyalty Cards](./assets/sn-loyalty-cards-hero-1440x720.png)
+[![SN Loyalty Cards](./assets/sn-loyalty-cards-hero-1440x720.png)](https://apps.garmin.com/apps/01540705-9861-4ab2-88c9-fab9ee4e434c)
+
+**[Pobierz w Garmin Connect IQ Store](https://apps.garmin.com/apps/01540705-9861-4ab2-88c9-fab9ee4e434c)**
 
 Minimalistyczna, w 100% offline aplikacja na zegarki Garmin AMOLED (z **Forerunner 970 (`fr970`)** na czele) do szybkiego wyświetlania kodów kreskowych i QR kart lojalnościowych przy kasie.
 

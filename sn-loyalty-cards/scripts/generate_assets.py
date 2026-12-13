@@ -262,41 +262,36 @@ def render_hero(barcode_screen: Image.Image) -> Image.Image:
 
 
 def render_launcher_icon() -> Image.Image:
-    """Render 65x65 watch launcher icon matching the 500x500 Store icon (transparent outer corners)."""
+    """Render 65x65 minimalist premium watch launcher icon: dark VIP card with SN logo on top and crisp white barcode strip on bottom."""
     ss = 8
     S = 65 * ss
     bg = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     draw = ImageDraw.Draw(bg)
 
-    # Layer 1: Pure white rounded card with crisp black barcode bars
-    pad_x = int(S * 0.05)
-    pad_y = int(S * 0.13)
-    draw.rounded_rectangle(
-        [pad_x, pad_y, S - pad_x, S - pad_y],
-        radius=int(S * 0.12),
-        fill=(255, 255, 255, 255),
-    )
+    # Sleek rounded dark metal card
+    px = int(S * 0.05)
+    py = int(S * 0.11)
+    cx0, cy0, cx1, cy1 = px, py, S - px, S - py
+    cw = cx1 - cx0
+    ch = cy1 - cy0
+    rad = int(S * 0.13)
 
-    bar_top = pad_y + int(S * 0.09)
-    bar_bot = S - pad_y - int(S * 0.09)
-    bars = [
-        (0.13, 0.055),
-        (0.215, 0.032),
-        (0.275, 0.068),
-        (0.375, 0.035),
-        (0.440, 0.060),
-        (0.530, 0.032),
-        (0.592, 0.068),
-        (0.692, 0.035),
-        (0.758, 0.055),
-        (0.840, 0.038),
-    ]
-    for xf, wf in bars:
-        x0 = int(S * xf)
-        x1 = int(S * (xf + wf))
-        draw.rectangle([x0, bar_top, x1, bar_bot], fill=(14, 15, 19, 255))
+    # Card base with subtle vertical metallic gradient
+    card = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    cdraw = ImageDraw.Draw(card)
+    for y in range(cy0, cy1):
+        t = (y - cy0) / float(max(1, ch - 1))
+        v = int(34 - 16 * t)
+        cdraw.line([(cx0, y), (cx1, y)], fill=(v, v + 2, v + 5, 255))
 
-    # Layer 2: SN logo with crisp solid dark contour
+    mask = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([cx0, cy0, cx1, cy1], radius=rad, fill=255)
+    bg.paste(card, (0, 0), mask)
+
+    # Crisp thin metallic border
+    draw.rounded_rectangle([cx0, cy0, cx1, cy1], radius=rad, outline=(195, 200, 210, 255), width=int(S * 0.032))
+
+    # Top zone: crisp SN logo on clean dark background
     with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
         tmp_logo = tf.name
     try:
@@ -305,152 +300,152 @@ def render_launcher_icon() -> Image.Image:
         bbox = logo.getbbox()
         if bbox:
             logo = logo.crop(bbox)
-        lh = int(S * 0.48)
+        lh = int(ch * 0.34)
         lw = int(logo.width * lh / logo.height)
         logo = logo.resize((lw, lh), Image.Resampling.LANCZOS)
-
-        lx = (S - lw) // 2
-        ly = (S - lh) // 2
-
-        alpha_canvas = Image.new("L", (S, S), 0)
-        alpha_canvas.paste(logo.split()[3], (lx, ly))
-        contour_mask = alpha_canvas.point(lambda p: 255 if p > 80 else 0)
-        for _ in range(3):
-            contour_mask = contour_mask.filter(ImageFilter.MaxFilter(7))
-
-        contour_layer = Image.new("RGBA", (S, S), (12, 13, 16, 255))
-        bg = Image.composite(contour_layer, bg, contour_mask)
-
-        logo_layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        logo_layer.paste(logo, (lx, ly), logo)
-        bg = Image.alpha_composite(bg, logo_layer)
+        lx = cx0 + (cw - lw) // 2
+        ly = cy0 + int(ch * 0.10)
+        bg.paste(logo, (lx, ly), logo)
     finally:
         if os.path.exists(tmp_logo):
             os.remove(tmp_logo)
 
-    # Layer 3: Crisp SN red horizontal scan line
-    laser_y = S // 2
-    lx0 = int(S * 0.02)
-    lx1 = S - int(S * 0.02)
-    beam_layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    bdraw = ImageDraw.Draw(beam_layer)
-    bdraw.rounded_rectangle(
-        [lx0, laser_y - int(S * 0.032), lx1, laser_y + int(S * 0.032)],
-        radius=int(S * 0.032),
+    # Bold SN red separator between logo and barcode strip
+    div_w = int(cw * 0.34)
+    div_y = cy0 + int(ch * 0.50)
+    div_h = max(2 * ss, int(S * 0.032))
+    draw.rounded_rectangle(
+        [cx0 + (cw - div_w) // 2, div_y, cx0 + (cw + div_w) // 2, div_y + div_h],
+        radius=div_h // 2,
         fill=(230, 36, 41, 255),
     )
-    bdraw.rounded_rectangle(
-        [lx0 + int(S * 0.03), laser_y - int(S * 0.01), lx1 - int(S * 0.03), laser_y + int(S * 0.01)],
-        radius=int(S * 0.01),
-        fill=(255, 195, 195, 210),
-    )
-    bg = Image.alpha_composite(bg, beam_layer)
+
+    # Bottom zone: clean white barcode strip (zero overlap with logo)
+    strip_mx = int(cw * 0.10)
+    sx0 = cx0 + strip_mx
+    sx1 = cx1 - strip_mx
+    sy0 = cy0 + int(ch * 0.60)
+    sy1 = cy1 - int(ch * 0.10)
+    sw = sx1 - sx0
+    sh = sy1 - sy0
+    draw.rounded_rectangle([sx0, sy0, sx1, sy1], radius=int(S * 0.05), fill=(255, 255, 255, 255))
+
+    # Bold high-contrast black barcode bars inside white strip
+    by0 = sy0 + int(sh * 0.18)
+    by1 = sy1 - int(sh * 0.18)
+    bars = [
+        (0.09, 0.08),
+        (0.22, 0.05),
+        (0.32, 0.10),
+        (0.47, 0.05),
+        (0.57, 0.09),
+        (0.71, 0.05),
+        (0.81, 0.10),
+    ]
+    for xf, wf in bars:
+        x0 = sx0 + int(sw * xf)
+        x1 = sx0 + int(sw * (xf + wf))
+        draw.rectangle([x0, by0, x1, by1], fill=(12, 13, 16, 255))
 
     return bg.resize((65, 65), Image.Resampling.LANCZOS)
 
 
 def render_store_icon_500() -> Image.Image:
-    """Render 500x500 Connect IQ Store icon: black barcode on white card -> SN logo with crisp dark contour -> red scan line."""
-    ss = 4
+    """Render 500x500 full-bleed square Connect IQ Store cover image: dark titanium background + SN logo + bold red separator + white barcode strip."""
+    ss = 2
     S = 500 * ss
     bg = Image.new("RGBA", (S, S), (12, 13, 16, 255))
+
+    # Full-bleed sleek matte dark-titanium vertical gradient
+    bdraw = ImageDraw.Draw(bg)
+    for y in range(S):
+        t = y / float(S - 1)
+        r = int(30 - 17 * t)
+        g = int(33 - 19 * t)
+        b = int(40 - 23 * t)
+        bdraw.line([(0, y), (S, y)], fill=(r, g, b, 255))
+
+    # Subtle radial SN red ambient glow behind the logo/separator
+    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    gpx = glow.load()
+    gcx, gcy = S // 2, int(S * 0.42)
+    for y in range(0, S, 2):
+        for x in range(0, S, 2):
+            d = math.hypot((x - gcx) / (S * 0.52), (y - gcy) / (S * 0.48))
+            if d < 1.0:
+                a = int(36 * ((1.0 - d) ** 2.3))
+                for dy in range(2):
+                    for dx in range(2):
+                        if x + dx < S and y + dy < S:
+                            gpx[x + dx, y + dy] = (230, 36, 41, a)
+    bg = Image.alpha_composite(bg, glow)
     draw = ImageDraw.Draw(bg)
 
-    # Layer 1: Pure white rounded card with crisp black barcode bars
-    pad_x = int(S * 0.08)
-    pad_y = int(S * 0.16)
-    draw.rounded_rectangle(
-        [pad_x, pad_y, S - pad_x, S - pad_y],
-        radius=int(S * 0.10),
-        fill=(255, 255, 255, 255),
-    )
-
-    bar_top = pad_y + int(S * 0.085)
-    bar_bot = S - pad_y - int(S * 0.085)
-    bars = [
-        (0.145, 0.036),
-        (0.200, 0.018),
-        (0.236, 0.048),
-        (0.304, 0.022),
-        (0.346, 0.040),
-        (0.406, 0.018),
-        (0.444, 0.050),
-        (0.514, 0.020),
-        (0.554, 0.042),
-        (0.616, 0.018),
-        (0.654, 0.048),
-        (0.722, 0.022),
-        (0.764, 0.038),
-        (0.822, 0.034),
-    ]
-    for xf, wf in bars:
-        x0 = int(S * xf)
-        x1 = int(S * (xf + wf))
-        draw.rectangle([x0, bar_top, x1, bar_bot], fill=(14, 15, 19, 255))
-
-    # Layer 2 (between barcode and red laser line): SN logo with razor-sharp solid dark contour (no blur)
+    # Top zone: large, bold, crisp SN logo
     with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
         tmp_logo = tf.name
     try:
-        subprocess.run(["rsvg-convert", "-w", "1000", "-h", "1000", SN_LOGO_SVG, "-o", tmp_logo], check=True)
+        subprocess.run(["rsvg-convert", "-w", "800", "-h", "800", SN_LOGO_SVG, "-o", tmp_logo], check=True)
         logo = Image.open(tmp_logo).convert("RGBA")
         bbox = logo.getbbox()
         if bbox:
             logo = logo.crop(bbox)
-        lh = int(S * 0.44)
+        lh = int(S * 0.36)
         lw = int(logo.width * lh / logo.height)
         logo = logo.resize((lw, lh), Image.Resampling.LANCZOS)
-
         lx = (S - lw) // 2
-        ly = (S - lh) // 2
-
-        # Build crisp, uniform circular-dilated contour around the logo silhouette
-        alpha_canvas = Image.new("L", (S, S), 0)
-        alpha_canvas.paste(logo.split()[3], (lx, ly))
-        # Binarize alpha then apply clean morphological dilation (circular-ish via repeated small MaxFilter)
-        contour_mask = alpha_canvas.point(lambda p: 255 if p > 80 else 0)
-        for _ in range(5):
-            contour_mask = contour_mask.filter(ImageFilter.MaxFilter(9))
-
-        contour_layer = Image.new("RGBA", (S, S), (12, 13, 16, 255))
-        bg = Image.composite(contour_layer, bg, contour_mask)
-
-        # Crisp SN logo centered cleanly inside the dark contour
-        logo_layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        logo_layer.paste(logo, (lx, ly), logo)
-        bg = Image.alpha_composite(bg, logo_layer)
+        ly = int(S * 0.11)
+        bg.paste(logo, (lx, ly), logo)
     finally:
         if os.path.exists(tmp_logo):
             os.remove(tmp_logo)
 
-    # Layer 3 (topmost): Crisp SN red horizontal laser scan line across both barcode and SN logo
-    laser_y = S // 2
-    lx0 = pad_x - int(S * 0.025)
-    lx1 = S - pad_x + int(S * 0.025)
-
-    glow_layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gdraw = ImageDraw.Draw(glow_layer)
-    gdraw.rounded_rectangle(
-        [lx0, laser_y - 10 * ss, lx1, laser_y + 10 * ss],
-        radius=10 * ss,
-        fill=(230, 36, 41, 135),
-    )
-    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=6 * ss))
-    bg = Image.alpha_composite(bg, glow_layer)
-
-    beam_layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    bdraw = ImageDraw.Draw(beam_layer)
-    bdraw.rounded_rectangle(
-        [lx0, laser_y - 6 * ss, lx1, laser_y + 6 * ss],
-        radius=6 * ss,
+    # Middle: bold SN red horizontal separator
+    div_w = int(S * 0.34)
+    div_h = 10 * ss
+    div_y = int(S * 0.54)
+    draw.rounded_rectangle(
+        [(S - div_w) // 2, div_y, (S + div_w) // 2, div_y + div_h],
+        radius=div_h // 2,
         fill=(230, 36, 41, 255),
     )
-    bdraw.rounded_rectangle(
-        [lx0 + 10 * ss, laser_y - 2 * ss, lx1 - 10 * ss, laser_y + 2 * ss],
-        radius=2 * ss,
-        fill=(255, 190, 190, 210),
-    )
-    bg = Image.alpha_composite(bg, beam_layer)
+
+    # Bottom zone: crisp pure white rounded barcode strip spanning cleanly across the square
+    mx = int(S * 0.10)
+    sx0 = mx
+    sx1 = S - mx
+    sy0 = int(S * 0.64)
+    sy1 = int(S * 0.89)
+    sw = sx1 - sx0
+    sh = sy1 - sy0
+    draw.rounded_rectangle([sx0, sy0, sx1, sy1], radius=20 * ss, fill=(255, 255, 255, 255))
+
+    # Crisp black barcode bars inside the white strip
+    by0 = sy0 + int(sh * 0.18)
+    by1 = sy1 - int(sh * 0.18)
+    bars = [
+        (0.06, 0.036),
+        (0.115, 0.018),
+        (0.152, 0.048),
+        (0.220, 0.022),
+        (0.262, 0.040),
+        (0.322, 0.018),
+        (0.360, 0.052),
+        (0.432, 0.020),
+        (0.472, 0.042),
+        (0.534, 0.018),
+        (0.572, 0.050),
+        (0.642, 0.022),
+        (0.684, 0.038),
+        (0.742, 0.018),
+        (0.780, 0.048),
+        (0.848, 0.022),
+        (0.890, 0.046),
+    ]
+    for xf, wf in bars:
+        x0 = sx0 + int(sw * xf)
+        x1 = sx0 + int(sw * (xf + wf))
+        draw.rectangle([x0, by0, x1, by1], fill=(14, 15, 19, 255))
 
     return bg.resize((500, 500), Image.Resampling.LANCZOS).convert("RGB")
 
