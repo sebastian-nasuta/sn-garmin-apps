@@ -230,27 +230,27 @@ def render_hero(barcode_screen: Image.Image) -> Image.Image:
         bbox = logo.getbbox()
         if bbox:
             logo = logo.crop(bbox)
-        target_h = 220
-        target_w = int(logo.width * target_h / logo.height)
+        target_h = 214
+        target_w = int(round(logo.width * target_h / logo.height))
         logo = logo.resize((target_w, target_h), Image.Resampling.LANCZOS)
-        logo_x = 80
-        logo_y = (H - target_h) // 2
+        logo_x = 87
+        logo_y = 253
         bg.paste(logo, (logo_x, logo_y), logo)
     finally:
         if os.path.exists(tmp_logo):
             os.remove(tmp_logo)
 
-    # Vertical red divider line
-    div_x = logo_x + target_w + 38
-    draw.rounded_rectangle([div_x, logo_y + 4, div_x + 10, logo_y + target_h - 4], radius=5, fill=SN_RED)
+    # Vertical red divider line (exact pixel match with SN Minimal / SN Carbon)
+    draw.rounded_rectangle([324, 252, 333, 468], radius=5, fill=SN_RED)
 
-    # Brand text: SN (white) + LOYALTY / CARDS (red)
-    text_x = div_x + 36
-    font_sn = ImageFont.truetype(FONT_BOLD, 92)
-    font_sub = ImageFont.truetype(FONT_BOLD, 74)
-    draw.text((text_x, logo_y - 10), "SN", font=font_sn, fill=(255, 255, 255))
-    draw.text((text_x, logo_y + 82), "LOYALTY", font=font_sub, fill=SN_RED)
-    draw.text((text_x, logo_y + 154), "CARDS", font=font_sub, fill=SN_RED)
+    # Brand text: exact pixel match for white "SN" (x=366, y=277..348, h=72) + smaller single-line red "LOYALTY CARDS"
+    font_sn = ImageFont.truetype(FONT_BOLD, 98)
+    sn_bbox = draw.textbbox((0, 0), "SN", font=font_sn)
+    draw.text((366 - sn_bbox[0], 277 - sn_bbox[1]), "SN", font=font_sn, fill=(255, 255, 255))
+
+    font_sub = ImageFont.truetype(FONT_BOLD, 48)
+    sub_bbox = draw.textbbox((0, 0), "LOYALTY CARDS", font=font_sub)
+    draw.text((366 - sub_bbox[0], 392 - sub_bbox[1]), "LOYALTY CARDS", font=font_sub, fill=SN_RED)
 
     # Watch mockup on the right
     watch = make_round_watch(barcode_screen, 510)
