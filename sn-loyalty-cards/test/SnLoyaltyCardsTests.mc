@@ -97,7 +97,13 @@ function testQrEncoding(logger as Logger) as Boolean {
     Test.assert(qr3 != null);
     Test.assertEqual(29, (qr3 as QrMatrix).size);
 
-    // Empty returns null
+    // Version 4 (54..78 bytes): 33x33
+    var qr4 = QrEncoder.encode("123456789012345678901234567890123456789012345678901234567890123456789012345678");
+    Test.assert(qr4 != null);
+    Test.assertEqual(33, (qr4 as QrMatrix).size);
+
+    // Empty and >78 bytes return null
     Test.assert(QrEncoder.encode("") == null);
+    Test.assert(QrEncoder.encode("1234567890123456789012345678901234567890123456789012345678901234567890123456789") == null);
     return true;
 }
