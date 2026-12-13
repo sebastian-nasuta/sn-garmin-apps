@@ -5,7 +5,7 @@ import Toybox.WatchUi;
 (:glance)
 class SnLoyaltyCardsGlanceView extends WatchUi.GlanceView {
     private const SN_RED = 0xE62429;
-    private const TEXT_MUTED = 0xAAAAAA;
+    private const TEXT_MUTED = 0xB0B0B0;
 
     private var _cards as Array<CardEntry> = [] as Array<CardEntry>;
     private var _strAppName as String = "SN Loyalty Cards";
@@ -31,21 +31,35 @@ class SnLoyaltyCardsGlanceView extends WatchUi.GlanceView {
 
     function onUpdate(dc as Dc) as Void {
         var h = dc.getHeight();
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-        dc.clear();
 
-        // SN red vertical accent bar on the left
-        var barH = (h * 64) / 100;
+        // Do NOT clear with opaque COLOR_BLACK — let the watch OS draw its native
+        // rounded Glance card & focus highlight cleanly underneath.
+        var titleFont = Graphics.FONT_TINY;
+        var subFont = Graphics.FONT_XTINY;
+        var titleH = dc.getFontHeight(titleFont);
+        var subH = dc.getFontHeight(subFont);
+        var gap = 2;
+        var totalTextH = titleH + gap + subH;
+        var startY = (h - totalTextH) / 2;
+        if (startY < 0) {
+            startY = 0;
+        }
+
+        // SN red vertical accent bar aligned with the text block
+        var barH = totalTextH - 4;
+        if (barH < 12) {
+            barH = 12;
+        }
         var barY = (h - barH) / 2;
         dc.setColor(SN_RED, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(2, barY, 4, barH, 2);
+        dc.fillRoundedRectangle(0, barY, 4, barH, 2);
 
-        var textX = 14;
-        var titleY = (h * 30) / 100;
-        var subY = (h * 70) / 100;
+        var textX = 12;
+        var titleY = startY + (titleH / 2);
+        var subY = startY + titleH + gap + (subH / 2);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(textX, titleY, Graphics.FONT_GLANCE, _strAppName, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(textX, titleY, titleFont, _strAppName, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 
         var subtitle = _strGlanceEmpty;
         var count = _cards.size();
@@ -56,6 +70,6 @@ class SnLoyaltyCardsGlanceView extends WatchUi.GlanceView {
         }
 
         dc.setColor(TEXT_MUTED, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(textX, subY, Graphics.FONT_XTINY, subtitle, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(textX, subY, subFont, subtitle, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }
