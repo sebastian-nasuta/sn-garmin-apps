@@ -7,6 +7,7 @@
     <string id="GlanceEmpty" scope="glance">Dodaj karty w ustawieniach</string>
     <string id="GlanceOneCard" scope="glance">1 karta</string>
     <string id="GlanceCardsSuffix" scope="glance">karty</string>
+    <string id="GlanceCardsMany" scope="glance">kart</string>
 
     <string id="TypeAuto">Automatyczny</string>
     <string id="TypeEan13">EAN-13 (13 cyfr)</string>

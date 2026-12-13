@@ -11,6 +11,7 @@ class SnLoyaltyCardsGlanceView extends WatchUi.GlanceView {
     private var _strGlanceEmpty as String = "Add cards in settings";
     private var _strGlanceOne as String = "1 card";
     private var _strGlanceSuffix as String = "cards";
+    private var _strGlanceMany as String = "cards";
 
     function initialize() {
         GlanceView.initialize();
@@ -23,6 +24,7 @@ class SnLoyaltyCardsGlanceView extends WatchUi.GlanceView {
             _strGlanceEmpty = WatchUi.loadResource(Rez.Strings.GlanceEmpty) as String;
             _strGlanceOne = WatchUi.loadResource(Rez.Strings.GlanceOneCard) as String;
             _strGlanceSuffix = WatchUi.loadResource(Rez.Strings.GlanceCardsSuffix) as String;
+            _strGlanceMany = WatchUi.loadResource(Rez.Strings.GlanceCardsMany) as String;
         } catch (ex) {
         }
     }
@@ -55,9 +57,11 @@ class SnLoyaltyCardsGlanceView extends WatchUi.GlanceView {
         var subtitle = _strGlanceEmpty;
         var count = _cards.size();
         if (count == 1) {
-            subtitle = _cards[0].label + " · " + _strGlanceOne;
-        } else if (count > 1) {
-            subtitle = _cards[0].label + " · " + count.toString() + " " + _strGlanceSuffix;
+            subtitle = _strGlanceOne;
+        } else if (count >= 2 && count <= 4) {
+            subtitle = count.toString() + " " + _strGlanceSuffix;
+        } else if (count >= 5) {
+            subtitle = count.toString() + " " + _strGlanceMany;
         }
 
         dc.setColor(TEXT_MUTED, Graphics.COLOR_TRANSPARENT);
