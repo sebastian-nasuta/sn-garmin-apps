@@ -1,12 +1,13 @@
 <resources>
-    <string id="AppName">SN Loyalty Cards</string>
+    <string id="AppName" scope="glance">SN Loyalty Cards</string>
 
     <string id="EmptyTitle">Brak zapisanych kart</string>
     <string id="EmptyHint">Dodaj karty w ustawieniach\naplikacji w Connect IQ</string>
     <string id="InvalidCode">Nieprawidłowy format kodu</string>
-    <string id="GlanceEmpty">Dodaj karty w ustawieniach</string>
-    <string id="GlanceOneCard">1 karta</string>
-    <string id="GlanceCardsSuffix">karty</string>
+    <string id="GlanceEmpty" scope="glance">Dodaj karty w ustawieniach</string>
+    <string id="GlanceOneCard" scope="glance">1 karta</string>
+    <string id="GlanceCardsSuffix" scope="glance">karty</string>
+    <string id="GlanceCardsMany" scope="glance">kart</string>
 
     <string id="TypeAuto">Automatyczny</string>
     <string id="TypeEan13">EAN-13 (13 cyfr)</string>

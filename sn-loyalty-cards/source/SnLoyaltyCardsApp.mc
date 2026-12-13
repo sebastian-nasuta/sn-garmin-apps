@@ -28,6 +28,11 @@ class SnLoyaltyCardsApp extends Application.AppBase {
         return [_glanceView];
     }
 
+    (:glance)
+    function getGlanceTheme() as Application.AppBase.GlanceTheme {
+        return Application.AppBase.GLANCE_THEME_RED;
+    }
+
     function onSettingsChanged() as Void {
         if (_view != null) {
             (_view as SnLoyaltyCardsView).reloadCards();
